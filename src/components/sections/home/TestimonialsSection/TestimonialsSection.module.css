@@ -116,18 +116,20 @@
     flex-direction: row;
     gap: 18px;
     width: max-content;
-    padding-left: 18px;
+    padding-right: 18px;
     will-change: transform;
-    animation: testimonialMarquee 26s linear infinite;
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    animation: testimonialMarquee 48s linear infinite;
   }
 }
 
 @keyframes testimonialMarquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

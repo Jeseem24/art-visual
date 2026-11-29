@@ -22,15 +22,12 @@ export interface ContactInquiryData {
   badgeText: string;
   headline: string;
   contactItems: ContactInfoItem[];
-  studioImage: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  mapEmbedUrl: string;
+  mapTitle?: string;
   formTitle: string;
   serviceOptions: ServiceOption[];
   submitLabel: string;
+  whatsappNumber?: string;
 }
 
 export const CONTACT_INQUIRY_DEFAULTS: ContactInquiryData = {
@@ -40,8 +37,8 @@ export const CONTACT_INQUIRY_DEFAULTS: ContactInquiryData = {
     {
       id: "email",
       label: "email Us",
-      value: "hello@sbsc.com",
-      href: "mailto:hello@sbsc.com",
+      value: "hello@artvisual.com",
+      href: "mailto:hello@artvisual.com",
       iconSrc: "/icons/contact/email.svg",
       iconAlt: "Email icon",
       iconWidth: 46,
@@ -50,8 +47,8 @@ export const CONTACT_INQUIRY_DEFAULTS: ContactInquiryData = {
     {
       id: "phone",
       label: "call us",
-      value: "+91 9876543210",
-      href: "tel:+919876543210",
+      value: "+91 91509 61086",
+      href: "tel:+919150961086",
       iconSrc: "/icons/contact/phone.svg",
       iconAlt: "Phone icon",
       iconWidth: 40,
@@ -67,12 +64,8 @@ export const CONTACT_INQUIRY_DEFAULTS: ContactInquiryData = {
       iconHeight: 44,
     },
   ],
-  studioImage: {
-    src: "/images/contact/studio-location.png",
-    alt: "SBSC Video Production Studio in Chennai, India",
-    width: 692,
-    height: 340,
-  },
+  mapEmbedUrl: "https://maps.google.com/maps?q=Chennai%2C%20India&t=&z=14&ie=UTF8&iwloc=&output=embed",
+  mapTitle: "Art Visual Studio Location Map",
   formTitle: "Send us a message",
   serviceOptions: [
     { value: "commercial-ads", label: "Commercial & Brand Films" },

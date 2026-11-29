@@ -79,17 +79,31 @@ export const Footer = memo(function Footer({
               </h3>
 
               <ul className={styles.linksList}>
-                {contactItems.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className={styles.contactItem}
-                      aria-label={`${item.label}: ${item.value || ""}`}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                {contactItems.map((item) => {
+                  const isExternal = item.href?.startsWith("http");
+                  return (
+                    <li key={item.label}>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className={styles.contactItem}
+                          aria-label={`${item.label}: ${item.value || ""}`}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <span
+                          className={styles.contactItem}
+                          aria-label={item.label}
+                        >
+                          {item.label}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

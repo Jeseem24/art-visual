@@ -56,8 +56,8 @@ export const siteConfig = {
   // Business contact details
   contact: {
     email: "hello@artvisual.com",
-    phone: "+91 98765 43210",
-    phoneRaw: "+919876543210",
+    phone: "+91 91509 61086",
+    phoneRaw: "+919150961086",
     location: "Chennai, India",
     locationDetail: "Chennai & on location worldwide",
     copyrightYear: 2026,
@@ -66,7 +66,7 @@ export const siteConfig = {
 
   // WhatsApp configuration
   whatsapp: {
-    phoneNumber: "919876543210", 
+    phoneNumber: "919150961086", 
 
     templates: {
       default: "Hi Art Visual team! I visited your website and would like to discuss a video production project.",

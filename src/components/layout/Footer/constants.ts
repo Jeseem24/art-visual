@@ -42,10 +42,10 @@ export const FOOTER_DATA = {
   ] as FooterLinkItem[],
 
   contactItems: [
-    { label: "Email Address", value: "hello@sbsc.com", href: "mailto:hello@sbsc.com" },
-    { label: "Phone Number", value: "+91 98765 43210", href: "tel:+919876543210" },
-    { label: "Location", value: "Chennai, India", href: "#location" },
-    { label: "WhatsApp", value: "+91 98765 43210", href: "https://wa.me/919876543210" },
+    { label: "Email Address", value: "hello@artvisual.com", href: "mailto:hello@artvisual.com" },
+    { label: "Phone Number", value: "+91 91509 61086", href: "tel:+919150961086" },
+    { label: "Location", value: "Chennai, India", href: "" },
+    { label: "WhatsApp", value: "+91 91509 61086", href: "https://wa.me/919150961086" },
   ] as FooterContactItem[],
 
   socialLinks: [

@@ -155,14 +155,10 @@ export const CONTACT_PAGE_QUERY = groq`
     inquiryHeadline,
     formTitle,
     submitButtonLabel,
-    "studioImageSrc": studioImage.asset->url,
     serviceOptions[] {
       value,
       label
-    },
-    contactEmail,
-    contactPhone,
-    contactLocation
+    }
   }
 `;
 
@@ -296,6 +292,7 @@ export const SITE_SETTINGS_QUERY = groq`
     contactEmail,
     contactPhone,
     location,
+    locationUrl,
     quickLinks[] {
       label,
       href

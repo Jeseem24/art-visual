@@ -67,8 +67,10 @@ export const TestimonialCard = memo(function TestimonialCard({
               alt={name}
               width={66}
               height={66}
+              sizes="(max-width: 767px) 48px, 66px"
+              loading="eager"
+              decoding="async"
               className={styles.avatarImage}
-              unoptimized
             />
           </div>
         </div>

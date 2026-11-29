@@ -13,8 +13,9 @@ export function cn(...inputs: ClassValue[]) {
  * Builds a universal WhatsApp click-to-chat URL with a pre-filled, URL-encoded message.
  * Compatible with desktop (WhatsApp Web / App) and mobile (Native WhatsApp app).
  */
-export function getWhatsAppUrl(customMessage?: string, phoneNumber = siteConfig.whatsapp.phoneNumber): string {
+export function getWhatsAppUrl(customMessage?: string, phoneNumber?: string): string {
+  const sanitizedNumber = (phoneNumber || "").replace(/\D/g, "") || siteConfig.whatsapp.phoneNumber;
   const message = customMessage || siteConfig.whatsapp.templates.default;
-  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${sanitizedNumber}?text=${encodeURIComponent(message)}`;
 }
 

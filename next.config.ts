@@ -8,6 +8,7 @@ const cspPublic = `
   media-src 'self' blob: data: https://cdn.sanity.io https://*.sanity.io;
   font-src 'self' data:;
   connect-src 'self' https://*.sanity.io https://*.sanity.api https://cdn.sanity.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;
+  frame-src 'self' https://maps.google.com https://www.google.com;
   frame-ancestors 'self';
   form-action 'self';
   base-uri 'self';

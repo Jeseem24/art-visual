@@ -66,6 +66,7 @@ interface SanitySiteSettings {
   contactEmail?: string;
   contactPhone?: string;
   location?: string;
+  locationUrl?: string;
   whatsappNumber?: string;
   socialInstagram?: string;
   socialFacebook?: string;
@@ -236,18 +237,18 @@ export default async function RootLayout({
         },
         {
           label: "Phone Number",
-          value: siteSettings.contactPhone || "+91 98765 43210",
-          href: `tel:${(siteSettings.contactPhone || "+919876543210").replace(/\s+/g, "")}`,
+          value: siteSettings.contactPhone || "+91 91509 61086",
+          href: `tel:${(siteSettings.contactPhone || "+919150961086").replace(/[^\d+]/g, "")}`,
         },
         {
           label: "Location",
           value: siteSettings.location || "Chennai, India",
-          href: "#location",
+          href: siteSettings.locationUrl || "",
         },
         {
           label: "WhatsApp",
-          value: siteSettings.whatsappNumber || "+91 98765 43210",
-          href: `https://wa.me/${(siteSettings.whatsappNumber || "+919876543210").replace(/\D/g, "")}`,
+          value: siteSettings.whatsappNumber || "+91 91509 61086",
+          href: `https://wa.me/${(siteSettings.whatsappNumber || "+919150961086").replace(/\D/g, "")}`,
         },
       ]
     : undefined;
@@ -309,6 +310,7 @@ export default async function RootLayout({
           quickLinks={siteSettings?.quickLinks}
           servicesList={siteSettings?.servicesList}
           legalLinks={siteSettings?.legalLinks}
+          whatsappNumber={siteSettings?.whatsappNumber}
           draftBanner={<DraftModeBanner />}
         >
           {children}

@@ -130,7 +130,7 @@ export const ContactInquirySection = memo(function ContactInquirySection({
     }
 
     const formattedMessage = formatWhatsAppInquiry(formValues, content.serviceOptions);
-    const whatsappUrl = getWhatsAppUrl(formattedMessage);
+    const whatsappUrl = getWhatsAppUrl(formattedMessage, content.whatsappNumber);
 
     setErrors({});
     setFormValues(INITIAL_FORM_STATE);
@@ -177,12 +177,19 @@ export const ContactInquirySection = memo(function ContactInquirySection({
                   </div>
                   <div className={styles.contactText}>
                     <p className={styles.contactLabel}>{item.label}</p>
-                    {item.href ? (
-                      <a href={item.href} className={`${styles.contactValue} ${styles.contactLink}`}>
+                    {item.value && item.href ? (
+                      <a
+                        href={item.href}
+                        className={`${styles.contactValue} ${styles.contactLink}`}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      >
                         {item.value}
                       </a>
                     ) : (
-                      <p className={styles.contactValue}>{item.value}</p>
+                      <p className={styles.contactValue}>
+                        {item.value || "\u00A0"}
+                      </p>
                     )}
                   </div>
                 </li>
@@ -190,12 +197,13 @@ export const ContactInquirySection = memo(function ContactInquirySection({
             </ul>
 
             <div className={styles.studioImageCard}>
-              <Image
-                src={content.studioImage.src}
-                alt={content.studioImage.alt}
-                fill
-                className={styles.studioImage}
-                sizes="(max-width: 1023px) 100vw, 692px"
+              <iframe
+                src={content.mapEmbedUrl}
+                title={content.mapTitle || "Studio Location Map"}
+                className={styles.studioMapIframe}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
             </div>
           </div>

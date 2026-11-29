@@ -107,21 +107,97 @@ interface ContactPageCmsData {
   inquiryHeadline?: string;
   formTitle?: string;
   submitButtonLabel?: string;
-  studioImageSrc?: string;
   serviceOptions?: Array<{ value: string; label: string }>;
+}
+
+interface ContactSiteSettingsData {
   contactEmail?: string;
   contactPhone?: string;
-  contactLocation?: string;
+  whatsappNumber?: string;
+  location?: string;
+  locationUrl?: string;
+}
+
+function buildEmbedUrl(query: string, zoom = 14): string {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+}
+
+function extractMapQueryFromUrl(rawUrl: string): string | null {
+  const coordsMatch = rawUrl.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (coordsMatch) {
+    return `${coordsMatch[1]},${coordsMatch[2]}`;
+  }
+
+  const placeMatch = rawUrl.match(/\/maps\/place\/([^/?#]+)/i);
+  if (placeMatch) {
+    return decodeURIComponent(placeMatch[1].replace(/\+/g, " "));
+  }
+
+  try {
+    const parsed = new URL(rawUrl);
+    const qParam = parsed.searchParams.get("q") || parsed.searchParams.get("query");
+    if (qParam) {
+      return qParam;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+async function resolveMapEmbedUrl(
+  locationUrl?: string,
+  locationText?: string
+): Promise<string> {
+  const fallbackQuery = locationText?.trim() || "Chennai, India";
+
+  if (!locationUrl) {
+    return buildEmbedUrl(fallbackQuery, 14);
+  }
+
+  if (/google\.com\/maps\/embed/i.test(locationUrl)) {
+    return locationUrl;
+  }
+
+  const directQuery = extractMapQueryFromUrl(locationUrl);
+  if (directQuery) {
+    return buildEmbedUrl(directQuery, 15);
+  }
+
+  try {
+    const response = await fetch(locationUrl, {
+      method: "GET",
+      redirect: "follow",
+      signal: AbortSignal.timeout(3000),
+      next: { revalidate: 3600 },
+    });
+    const resolvedQuery = extractMapQueryFromUrl(response.url);
+    if (resolvedQuery) {
+      return buildEmbedUrl(resolvedQuery, 15);
+    }
+  } catch {
+    // Fall back to display location text if short-link resolution fails
+  }
+
+  return buildEmbedUrl(fallbackQuery, 14);
 }
 
 export const revalidate = 10;
 
 export default async function ContactPage() {
-  const contactData = await sanityFetch<ContactPageCmsData | null>({
-    query: CONTACT_PAGE_QUERY,
-    fallback: null,
-    tags: ["contactPage"],
-  });
+  const [contactData, siteSettings] = await Promise.all([
+    sanityFetch<ContactPageCmsData | null>({
+      query: CONTACT_PAGE_QUERY,
+      fallback: null,
+      tags: ["contactPage"],
+    }),
+    sanityFetch<ContactSiteSettingsData | null>({
+      query: SITE_SETTINGS_QUERY,
+      fallback: null,
+      tags: ["siteSettings", "layout"],
+    }),
+  ]);
 
   const heroData = contactData
     ? {
@@ -140,53 +216,59 @@ export default async function ContactPage() {
       }
     : undefined;
 
-  const inquiryData = contactData
-    ? {
-        badgeText:
-          contactData.inquiryBadge || CONTACT_INQUIRY_DEFAULTS.badgeText,
-        headline:
-          contactData.inquiryHeadline || CONTACT_INQUIRY_DEFAULTS.headline,
-        formTitle: contactData.formTitle || CONTACT_INQUIRY_DEFAULTS.formTitle,
-        submitLabel:
-          contactData.submitButtonLabel || CONTACT_INQUIRY_DEFAULTS.submitLabel,
-        serviceOptions:
-          contactData.serviceOptions && contactData.serviceOptions.length > 0
-            ? contactData.serviceOptions
-            : CONTACT_INQUIRY_DEFAULTS.serviceOptions,
-        studioImage: {
-          ...CONTACT_INQUIRY_DEFAULTS.studioImage,
-          src:
-            contactData.studioImageSrc ||
-            CONTACT_INQUIRY_DEFAULTS.studioImage.src,
-        },
-        contactItems: [
-          {
-            ...CONTACT_INQUIRY_DEFAULTS.contactItems[0],
-            value:
-              contactData.contactEmail ||
-              CONTACT_INQUIRY_DEFAULTS.contactItems[0].value,
-            href: contactData.contactEmail
-              ? `mailto:${contactData.contactEmail}`
-              : CONTACT_INQUIRY_DEFAULTS.contactItems[0].href,
-          },
-          {
-            ...CONTACT_INQUIRY_DEFAULTS.contactItems[1],
-            value:
-              contactData.contactPhone ||
-              CONTACT_INQUIRY_DEFAULTS.contactItems[1].value,
-            href: contactData.contactPhone
-              ? `tel:${contactData.contactPhone.replace(/\s+/g, "")}`
-              : CONTACT_INQUIRY_DEFAULTS.contactItems[1].href,
-          },
-          {
-            ...CONTACT_INQUIRY_DEFAULTS.contactItems[2],
-            value:
-              contactData.contactLocation ||
-              CONTACT_INQUIRY_DEFAULTS.contactItems[2].value,
-          },
-        ],
-      }
-    : undefined;
+  const contactEmail =
+    siteSettings?.contactEmail || CONTACT_INQUIRY_DEFAULTS.contactItems[0].value;
+  const contactPhone =
+    siteSettings?.contactPhone || CONTACT_INQUIRY_DEFAULTS.contactItems[1].value;
+  const contactLocation =
+    siteSettings?.location || CONTACT_INQUIRY_DEFAULTS.contactItems[2].value;
+  const mapEmbedUrl = await resolveMapEmbedUrl(
+    siteSettings?.locationUrl,
+    contactLocation
+  );
+
+  const inquiryData =
+    contactData || siteSettings
+      ? {
+          badgeText:
+            contactData?.inquiryBadge || CONTACT_INQUIRY_DEFAULTS.badgeText,
+          headline:
+            contactData?.inquiryHeadline || CONTACT_INQUIRY_DEFAULTS.headline,
+          formTitle:
+            contactData?.formTitle || CONTACT_INQUIRY_DEFAULTS.formTitle,
+          submitLabel:
+            contactData?.submitButtonLabel ||
+            CONTACT_INQUIRY_DEFAULTS.submitLabel,
+          serviceOptions:
+            contactData?.serviceOptions && contactData.serviceOptions.length > 0
+              ? contactData.serviceOptions
+              : CONTACT_INQUIRY_DEFAULTS.serviceOptions,
+          mapEmbedUrl,
+          mapTitle: `${contactLocation} — Studio Location Map`,
+          whatsappNumber: siteSettings?.whatsappNumber,
+          contactItems: [
+            {
+              ...CONTACT_INQUIRY_DEFAULTS.contactItems[0],
+              value: contactEmail,
+              href: contactEmail
+                ? `mailto:${contactEmail}`
+                : CONTACT_INQUIRY_DEFAULTS.contactItems[0].href,
+            },
+            {
+              ...CONTACT_INQUIRY_DEFAULTS.contactItems[1],
+              value: contactPhone,
+              href: contactPhone
+                ? `tel:${contactPhone.replace(/[^\d+]/g, "")}`
+                : CONTACT_INQUIRY_DEFAULTS.contactItems[1].href,
+            },
+            {
+              ...CONTACT_INQUIRY_DEFAULTS.contactItems[2],
+              value: contactLocation,
+              href: siteSettings?.locationUrl || CONTACT_INQUIRY_DEFAULTS.contactItems[2].href,
+            },
+          ],
+        }
+      : undefined;
 
   return (
     <div className={styles.contactPage}>

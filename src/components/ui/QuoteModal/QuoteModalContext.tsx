@@ -13,13 +13,14 @@ const QuoteModalContext = createContext<QuoteModalContextValue | null>(null);
 
 export interface QuoteModalProviderProps {
   children: React.ReactNode;
+  whatsappNumber?: string;
 }
 
 /**
  * @component QuoteModalProvider
  * @description Provides global state and controls for opening/closing the Request a Free Quote modal.
  */
-export function QuoteModalProvider({ children }: QuoteModalProviderProps) {
+export function QuoteModalProvider({ children, whatsappNumber }: QuoteModalProviderProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const openQuoteModal = useCallback(() => {
@@ -42,7 +43,7 @@ export function QuoteModalProvider({ children }: QuoteModalProviderProps) {
   return (
     <QuoteModalContext.Provider value={value}>
       {children}
-      <QuoteModal isOpen={isOpen} onClose={closeQuoteModal} />
+      <QuoteModal isOpen={isOpen} onClose={closeQuoteModal} whatsappNumber={whatsappNumber} />
     </QuoteModalContext.Provider>
   );
 }

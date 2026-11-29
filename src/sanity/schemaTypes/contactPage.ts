@@ -9,7 +9,6 @@ export const contactPage = defineType({
     seoFieldset,
     { name: "hero", title: "Hero Section", options: { collapsible: true, collapsed: false } },
     { name: "inquiry", title: "Inquiry & Form Settings", options: { collapsible: true, collapsed: true } },
-    { name: "contactInfo", title: "Direct Contact Information", options: { collapsible: true, collapsed: true } },
   ],
   fields: [
     ...definePageSeoFields("Contact Page"),
@@ -76,13 +75,6 @@ export const contactPage = defineType({
       initialValue: "send your inquiry",
     }),
     defineField({
-      name: "studioImage",
-      title: "Studio / Office Location Image",
-      type: "image",
-      options: { hotspot: true },
-      fieldset: "inquiry",
-    }),
-    defineField({
       name: "serviceOptions",
       title: "Service Inquiry Dropdown Options",
       type: "array",
@@ -106,28 +98,6 @@ export const contactPage = defineType({
       ],
     }),
 
-    // --- DIRECT CONTACT INFO ---
-    defineField({
-      name: "contactEmail",
-      title: "Contact Email Address",
-      type: "string",
-      fieldset: "contactInfo",
-      initialValue: "hello@sbsc.com",
-    }),
-    defineField({
-      name: "contactPhone",
-      title: "Contact Phone Number",
-      type: "string",
-      fieldset: "contactInfo",
-      initialValue: "+91 9876543210",
-    }),
-    defineField({
-      name: "contactLocation",
-      title: "Studio Office Address / Location",
-      type: "string",
-      fieldset: "contactInfo",
-      initialValue: "Chennai, India",
-    }),
   ],
   preview: {
     prepare() {

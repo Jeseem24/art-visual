@@ -151,7 +151,15 @@
   padding-top: 0;
   border-radius: 25px;
   overflow: hidden;
+  isolation: isolate;
   background-color: var(--color-bg-subtle, rgba(0, 0, 0, 0.04));
+}
+
+.studioMapIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .contactList {

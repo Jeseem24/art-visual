@@ -22,6 +22,7 @@ export interface SiteLayoutProps {
   quickLinks?: FooterProps["quickLinks"];
   servicesList?: FooterProps["servicesList"];
   legalLinks?: FooterProps["legalLinks"];
+  whatsappNumber?: string;
   draftBanner?: React.ReactNode;
 }
 
@@ -42,6 +43,7 @@ export function SiteLayout({
   quickLinks,
   servicesList,
   legalLinks,
+  whatsappNumber,
   draftBanner,
 }: SiteLayoutProps) {
   const pathname = usePathname();
@@ -59,7 +61,7 @@ export function SiteLayout({
     <div className="min-h-full flex flex-col bg-white text-dark-primary font-sans">
       <SmoothScroll />
       <NavigationScrollReset />
-      <QuoteModalProvider>
+      <QuoteModalProvider whatsappNumber={whatsappNumber}>
         <Navbar navItems={navItems} ctaLabel={ctaLabel} logoUrl={logoUrl} brandName={brandName} />
         <main className="flex-1">{children}</main>
         <Footer

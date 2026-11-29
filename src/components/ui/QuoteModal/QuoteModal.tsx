@@ -23,6 +23,7 @@ type QuoteFormErrors = Partial<Record<keyof QuoteFormState, string>>;
 export interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
+  whatsappNumber?: string;
 }
 
 const INITIAL_FORM_STATE: QuoteFormState = {
@@ -91,7 +92,7 @@ function formatWhatsAppQuoteMessage(
  * @component QuoteModal
  * @description Accessible modal dialog for requesting a free video production quote via WhatsApp.
  */
-export function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
+export function QuoteModal({ isOpen, onClose, whatsappNumber }: QuoteModalProps) {
   const baseId = useId();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -188,7 +189,7 @@ export function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
       formValues,
       CONTACT_INQUIRY_DEFAULTS.serviceOptions
     );
-    const whatsappUrl = getWhatsAppUrl(formattedMessage);
+    const whatsappUrl = getWhatsAppUrl(formattedMessage, whatsappNumber);
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
