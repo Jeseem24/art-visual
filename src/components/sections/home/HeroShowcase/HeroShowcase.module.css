@@ -4,7 +4,7 @@
   /* Manual showcase layout variables */
 
   /* Showcase vertical position */
-  --showcase-top: -80px;
+  --showcase-top: -114px;
 
   /* Card sizing and geometry */
   --card-scale: 1;
@@ -146,7 +146,7 @@
    ========================================================================= */
 @media (min-width: 1600px) {
   .showcaseWrapper {
-    --showcase-top: -105px;
+    --showcase-top: -137px;
     --hero-thread-width: 2560px;
     --hero-thread-height: 270px;
     --card-width: 412px;
@@ -206,7 +206,7 @@
    ========================================================================= */
 @media (min-width: 900px) and (max-width: 1199px) {
   .showcaseWrapper {
-    --showcase-top: -55px;
+    --showcase-top: -87px;
     --card-width: 260px;
     --card-height: 290px;
     --card-image-height: 196px;

@@ -21,7 +21,7 @@
     padding-top: var(--spacing-header-top);
     padding-left: var(--spacing-canvas-gutter);
     padding-right: var(--spacing-canvas-gutter);
-    padding-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;

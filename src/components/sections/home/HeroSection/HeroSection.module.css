@@ -2,8 +2,8 @@
 .hero {
   position: relative;
   width: 100%;
-  padding-top: 2.5rem;
-  padding-bottom: 520px;
+  padding-top: 0.65rem;
+  padding-bottom: 470px;
   overflow-x: clip;
   background-color: var(--color-bg-page);
 }
@@ -57,7 +57,7 @@
 
 @media (min-width: 1600px) {
   .hero {
-    padding-bottom: 660px !important;
+    padding-bottom: 610px !important;
   }
 }
 
@@ -80,7 +80,7 @@
 .badgeWrapper {
   display: flex;
   justify-content: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 /* Main Headline */
@@ -131,7 +131,7 @@
   color: #000000;
   width: 100%;
   max-width: 618.633px;
-  margin: 0 auto 27px auto;
+  margin: 0 auto 20px auto;
   text-align: center;
 }
 
