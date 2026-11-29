@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
@@ -79,8 +79,35 @@ export const Navbar = memo(function Navbar({
   brandName = "Art Visual",
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const { openQuoteModal } = useQuoteModal();
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   if (pathname?.startsWith("/studio")) {
     return null;
@@ -96,10 +123,10 @@ export const Navbar = memo(function Navbar({
   const iconElement = ctaIcon ?? <TalkButtonPlayIcon />;
 
   return (
-    <header className={`${styles.header} ${className}`}>
+    <header ref={headerRef} className={`${styles.header} ${className}`}>
       <div className={styles.container}>
         {/* Brand Logo - Fixed 95px x 51px (54px x 29px on mobile) */}
-        <div className={styles.logoArea}>
+        <div className={styles.logoArea} onClick={handleClose}>
           <Logo
             src={logoUrl || undefined}
             alt={brandName}
