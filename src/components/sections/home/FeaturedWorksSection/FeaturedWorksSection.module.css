@@ -48,9 +48,11 @@
   display: flex;
   align-items: center;
   width: max-content;
-  gap: var(--featured-card-gap, 40px);
+  gap: 0;
   animation: scrollMarquee var(--featured-marquee-speed, 35s) linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 
@@ -66,25 +68,16 @@
   display: flex;
   align-items: center;
   gap: var(--featured-card-gap, 40px);
+  padding-right: var(--featured-card-gap, 40px);
   flex-shrink: 0;
 }
 
 @keyframes scrollMarquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(calc(-50% - (var(--featured-card-gap, 40px) / 2)));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    animation: none;
-    overflow-x: auto;
-    width: 100%;
-    padding-left: clamp(16px, 4.11vw, var(--spacing-canvas-gutter, 79px));
-    padding-right: clamp(16px, 4.11vw, var(--spacing-canvas-gutter, 79px));
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -168,11 +161,12 @@
   .marqueeTrack {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 0;
   }
 
   .cardsGroup {
     gap: 20px;
+    padding-right: 20px;
   }
 
   .ctaWrapper {
