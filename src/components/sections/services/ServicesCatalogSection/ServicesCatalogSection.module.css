@@ -64,11 +64,14 @@
 
 .searchInput {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   border: none;
   outline: none;
   background: transparent;
   font-family: var(--font-family-body, 'Outfit', sans-serif);
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.25;
   color: #2D2D2D;
 }
 
