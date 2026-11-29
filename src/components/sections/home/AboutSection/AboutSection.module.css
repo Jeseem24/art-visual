@@ -489,6 +489,15 @@
   }
 }
 
+@keyframes ribbonMarqueeMobile {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
 /* Call to Action Button */
 .ctaWrapper {
   margin-top: var(--about-cta-margin-top, 48px);
@@ -621,31 +630,39 @@
   }
 
   .ribbonWrapper {
-    margin-top: -140px;
-    height: 110px;
+    margin-top: -106px;
+    height: 42.33px;
     z-index: 1;
+    box-shadow: 0 6px 18px rgba(205, 55, 67, 0.22);
+  }
+
+  .ribbonTrack {
+    animation: ribbonMarqueeMobile 14s linear infinite;
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
   .ribbonText {
-    font-size: 28px;
+    font-size: 21.62px;
+    font-weight: 500;
   }
 
   .ribbonDot {
-    width: 12px;
-    height: 12px;
+    width: 10.24px;
+    height: 10.24px;
   }
 
   .ribbonGroup,
   .ribbonItem {
-    gap: 20px;
+    gap: 15px;
   }
 
   .ribbonGroup {
-    padding-right: 20px;
+    padding-right: 15px;
   }
 
   .ctaWrapper {
-    margin-top: 72px;
+    margin-top: 106px;
   }
 
   .ctaWrapper [class*="label"],
