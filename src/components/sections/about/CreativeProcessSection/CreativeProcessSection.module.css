@@ -89,7 +89,15 @@
 .cardNode {
   position: absolute;
   width: 24.2%;
+  --process-card-title-size: clamp(18px, 1.12vw, 22px);
+  --process-card-min-height: clamp(248px, 15.1vw, 290px);
   z-index: 2;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .cardNode {
+    --process-card-min-height: 295px;
+  }
 }
 
 /* Step 1: Discover */

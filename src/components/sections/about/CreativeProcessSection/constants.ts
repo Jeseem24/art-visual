@@ -101,7 +101,7 @@ export const CREATIVE_PROCESS_DEFAULTS: CreativeProcessData = {
       label: "Deliver",
       title: "Ready to Make an Impact",
       description:
-        "We carefully review and deliver the final production in the required formats, ensuring every detail meets our quality standards and your expectations.",
+        "We carefully review and deliver the final production in required formats, ensuring every detail meets your highest expectations.",
       desktopPosition: {
         badgeLeft: "78.18%",
         badgeTop: "79.14%",
