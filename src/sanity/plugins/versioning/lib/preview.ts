@@ -37,5 +37,6 @@ export function openStudioPreview(docType: string, slug?: string): void {
     path
   )}&type=${encodeURIComponent(docType)}`;
 
-  window.open(previewUrl, "_blank", "noopener,noreferrer");
+  // Keep Referer intact (omit noreferrer) so /api/draft-mode/enable can verify same-origin /studio requests
+  window.open(previewUrl, "_blank", "noopener");
 }
