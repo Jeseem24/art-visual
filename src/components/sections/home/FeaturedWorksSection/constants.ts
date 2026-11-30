@@ -30,6 +30,7 @@ export const FEATURED_WORKS_ITEMS: WorkItem[] = [
     imageSrc: "/images/works/monsoon-roast.png",
     alt: "Monsoon Roast: Origin Film",
     category: "Brand Film",
+    href: "/work",
   },
   {
     id: "kaveri-looms",
@@ -38,6 +39,7 @@ export const FEATURED_WORKS_ITEMS: WorkItem[] = [
     imageSrc: "/images/works/kaveri-looms.png",
     alt: "Kaveri Looms: Festive Collection",
     category: "Commercial",
+    href: "/work",
   },
   {
     id: "nimbus-pay",
@@ -46,6 +48,7 @@ export const FEATURED_WORKS_ITEMS: WorkItem[] = [
     imageSrc: "/images/works/nimbus-pay.png",
     alt: "Nimbus Pay: Product Explainer",
     category: "Product Explainer",
+    href: "/work",
   },
   {
     id: "techsummit-south",
@@ -54,5 +57,6 @@ export const FEATURED_WORKS_ITEMS: WorkItem[] = [
     imageSrc: "/images/works/techsummit-south.png",
     alt: "TechSummit South",
     category: "Event Coverage",
+    href: "/work",
   },
 ];

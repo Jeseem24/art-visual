@@ -5,6 +5,6 @@ export const dataset =
   process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
 export const projectId =
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "l7frs1ty";
+  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "";
 
 export const useCdn = false;

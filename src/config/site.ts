@@ -4,8 +4,8 @@
  */
 
 /**
- * Resolves the primary canonical site base URL.
- * Automatically adapts between custom domain, Vercel production preview, and fallback.
+ * Resolves the primary canonical site base URL from environment variables.
+ * Automatically adapts between custom production domain, Vercel preview, and local fallback.
  */
 export function getBaseUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
@@ -23,9 +23,6 @@ export function getBaseUrl(): string {
   if (process.env.RENDER_EXTERNAL_URL) {
     return process.env.RENDER_EXTERNAL_URL.replace(/\/+$/, "");
   }
-  if (process.env.URL) {
-    return process.env.URL.replace(/\/+$/, "");
-  }
   const port = process.env.PORT || 3000;
   return `http://localhost:${port}`;
 }
@@ -34,7 +31,10 @@ export function getBaseUrl(): string {
  * Formats meta descriptions for social sharing preview cards (OpenGraph & Twitter),
  * ensuring they stay comfortably under the 125-character mobile truncation threshold.
  */
-export function formatSocialDescription(description: string, maxLength: number = 120): string {
+export function formatSocialDescription(
+  description: string,
+  maxLength: number = 120
+): string {
   if (!description || description.length <= maxLength) {
     return description;
   }
@@ -50,10 +50,11 @@ export const siteConfig = {
   // Brand identity
   name: "Art Visual",
   tagline: "Commercial Video Production & Brand Films",
-  description: "A premier commercial video production company crafting high-impact brand films, product videography, commercial ads, and social content for ambitious brands.",
+  description:
+    "A premier commercial video production company crafting high-impact brand films, product videography, commercial ads, and social content for ambitious brands.",
   url: getBaseUrl(),
 
-  // Business contact details
+  // Business contact details (fallback when Sanity Site Settings is not yet populated)
   contact: {
     email: "hello@artvisual.com",
     phone: "+91 91509 61086",
@@ -66,15 +67,10 @@ export const siteConfig = {
 
   // WhatsApp configuration
   whatsapp: {
-    phoneNumber: "919150961086", 
-
+    phoneNumber: "919150961086",
     templates: {
-      default: "Hi Art Visual team! I visited your website and would like to discuss a video production project.",
-      serviceEnquiry: (serviceName: string) => 
-        `Hi Art Visual! I'm interested in your ${serviceName} services. Can we discuss scope, timelines, and pricing?`,
-      projectEnquiry: (projectTitle: string) => 
-        `Hi Art Visual! I just watched "${projectTitle}" on your website and would like to explore something similar for my brand.`,
-      quickQuestion: "Hi! I have a quick question about video production for our brand.",
+      default:
+        "Hi Art Visual team! I visited your website and would like to discuss a video production project.",
     },
   },
 
@@ -90,21 +86,29 @@ export const siteConfig = {
   // Social media links
   socials: [
     { name: "Instagram", url: "https://instagram.com", handle: "@artvisual" },
-    { name: "LinkedIn", url: "https://linkedin.com", handle: "artvisual" },
+    { name: "Facebook", url: "https://facebook.com", handle: "artvisual" },
+    { name: "Twitter", url: "https://x.com", handle: "@artvisual" },
     { name: "YouTube", url: "https://youtube.com", handle: "@artvisualfilms" },
-    { name: "Vimeo", url: "https://vimeo.com", handle: "artvisual" },
   ],
 
   // Core service disciplines
   servicesList: [
     { title: "Brand Video Production", slug: "brand-video-production" },
-    { title: "Product Videography", slug: "product-videography" },
     { title: "Corporate Video Production", slug: "corporate-video-production" },
-    { title: "Promotional & Advertising Videos", slug: "promotional-advertising-videos" },
-    { title: "Event Video Production", slug: "event-video-production" },
-    { title: "Social Media Video Content", slug: "social-media-video-content" },
+    { title: "Product Videography", slug: "product-videography" },
+    {
+      title: "Social Media Video Content",
+      slug: "social-media-video-content",
+    },
+    {
+      title: "Promotional & Advertising Videos",
+      slug: "promotional-advertising-videos",
+    },
+    {
+      title: "Commercial Video Production",
+      slug: "commercial-video-production",
+    },
   ],
 } as const;
 
 export type SiteConfig = typeof siteConfig;
-

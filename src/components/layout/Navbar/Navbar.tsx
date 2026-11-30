@@ -140,7 +140,9 @@ export const Navbar = memo(function Navbar({
         {/* Desktop Navigation Links - Gap: 47.3px, Small Caps, Opacity: 0.85 */}
         <nav className={styles.navLinks} aria-label="Main Navigation">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname?.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
@@ -186,7 +188,9 @@ export const Navbar = memo(function Navbar({
       >
         <nav className={styles.mobileNavList} aria-label="Mobile Navigation">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname?.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}

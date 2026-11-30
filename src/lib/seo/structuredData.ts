@@ -46,19 +46,17 @@ export function buildOrganizationSchema(options?: {
   );
   const email = options?.email || siteConfig.contact.email;
   const phone = options?.phone || siteConfig.contact.phoneRaw;
+  const location = options?.location || siteConfig.contact.location;
 
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
     "@id": `${siteUrl}/#organization`,
     name: brandName,
-    legalName: "Art Visual Production Private Limited",
     alternateName: [
-      "Art Visual",
-      "Art Visual Films",
-      "Art Visual Studio",
-      "Art Visual Chennai",
-      "Art Visual Video Production",
+      brandName,
+      `${brandName} Films`,
+      `${brandName} Studio`,
     ],
     url: siteUrl,
     logo: {
@@ -76,48 +74,16 @@ export function buildOrganizationSchema(options?: {
       getAbsoluteUrl("/images/about/studio-inspiration.png", siteUrl),
     ],
     description:
-      "Art Visual is a commercial video production company based in Chennai, India and operating worldwide, crafting brand films, commercial ads, product videos, corporate documentaries, and social video campaigns.",
+      `${brandName} is a commercial video production company based in ${location} and operating worldwide, crafting brand films, commercial ads, product videos, corporate documentaries, and social video campaigns.`,
     priceRange: "$$ - $$$",
     currenciesAccepted: "INR, USD, EUR, GBP, AED",
     paymentAccepted: "Cash, Credit Card, Bank Transfer, Wire Transfer",
     telephone: phone,
     email: email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "No. 45, Anna Salai, Guindy",
-      addressLocality: "Chennai",
-      addressRegion: "Tamil Nadu",
-      postalCode: "600032",
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 13.0067,
-      longitude: 80.203,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "09:00",
-        closes: "19:00",
-      },
-    ],
     areaServed: [
       {
-        "@type": "City",
-        name: "Chennai",
-      },
-      {
-        "@type": "State",
-        name: "Tamil Nadu",
+        "@type": "AdministrativeArea",
+        name: location,
       },
       {
         "@type": "Country",
@@ -190,14 +156,6 @@ export function buildWebSiteSchema(options?: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: brandName,
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/work?query={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
     },
   };
 }
@@ -397,12 +355,16 @@ export function buildVideoObjectSchema(
     uploadDate?: string;
     duration?: string;
   },
-  options?: { siteUrl?: string; brandName?: string }
+  options?: { siteUrl?: string; brandName?: string; logoUrl?: string }
 ): WithContext<VideoObjectSchema> {
   const siteUrl = getAbsoluteUrl("", options?.siteUrl);
   const brandName = options?.brandName || siteConfig.name;
   const contentUrl = getAbsoluteUrl(video.contentUrl, siteUrl);
   const thumbnailUrl = getAbsoluteUrl(video.thumbnailUrl, siteUrl);
+  const logoUrl = getAbsoluteUrl(
+    options?.logoUrl || "/images/art-visual-logo.png",
+    siteUrl
+  );
 
   return {
     "@context": "https://schema.org",
@@ -422,7 +384,7 @@ export function buildVideoObjectSchema(
       name: brandName,
       logo: {
         "@type": "ImageObject",
-        url: getAbsoluteUrl("/images/art-visual-logo.png", siteUrl),
+        url: logoUrl,
       },
     },
   };

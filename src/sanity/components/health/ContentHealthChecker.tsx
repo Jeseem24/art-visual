@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { apiVersion } from "../../env";
 import {
   Card,
   Stack,
@@ -45,6 +46,7 @@ const TYPE_NAME_MAP: Record<string, string> = {
   workPage: "Work Portfolio Landing",
   featuredWork: "Portfolio Project",
   contactPage: "Contact Page",
+  legalPage: "Legal Page",
   siteSettings: "Global Site Settings",
   navbarSettings: "Navigation Settings",
   ctaBanner: "Call to Action Banner",
@@ -90,7 +92,7 @@ interface HealthDocRecord {
 
 export function ContentHealthChecker() {
   const router = useRouter();
-  const client = useClient({ apiVersion: "2026-03-01" });
+  const client = useClient({ apiVersion });
   const [loading, setLoading] = useState(true);
   const [issues, setIssues] = useState<HealthIssue[]>([]);
   const [documentsScanned, setDocumentsScanned] = useState(0);
@@ -103,7 +105,7 @@ export function ContentHealthChecker() {
       .fetch<HealthDocRecord[]>(`
         *[_type in [
           "homePage", "aboutPage", "servicesPage", "serviceItem",
-          "workPage", "featuredWork", "contactPage", "siteSettings",
+          "workPage", "featuredWork", "contactPage", "legalPage", "siteSettings",
           "navbarSettings", "ctaBanner", "testimonial", "faqItem"
         ] && !(_id in path("drafts.**"))] {
           _id,

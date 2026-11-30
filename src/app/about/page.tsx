@@ -111,7 +111,6 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: fullTitle,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImageUrl],
     },
   };
@@ -346,6 +345,7 @@ export default async function AboutPage() {
       title: item.title || fallback.title,
       slug: item.slug || fallback.slug,
       imageSrc: item.imageSrc || fallback.imageSrc,
+      videoSrc: item.videoSrc || fallback.videoSrc,
       alt: item.title || fallback.alt,
       category: item.category || fallback.category,
       href: item.slug ? `/work` : (fallback.href || "/work"),

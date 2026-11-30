@@ -71,7 +71,7 @@ export const FOOTER_DATA = {
     },
   ] as FooterSocialItem[],
 
-  copyright: "© 2026 Company Name. All Rights Reserved.",
+  copyright: "© 2026 Art Visual. All Rights Reserved.",
   legalLinks: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms & Conditions", href: "/terms" },

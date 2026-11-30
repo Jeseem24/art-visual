@@ -21,9 +21,9 @@ export async function DraftModeBanner() {
   }
 
   const hasDraftToken = Boolean(
-    process.env.SANITY_API_WRITE_TOKEN ||
-      process.env.SANITY_API_READ_TOKEN ||
-      process.env.SANITY_API_TOKEN
+    process.env.SANITY_API_READ_TOKEN ||
+      process.env.SANITY_API_TOKEN ||
+      process.env.SANITY_API_WRITE_TOKEN
   );
 
   return (

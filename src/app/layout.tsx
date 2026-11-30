@@ -178,7 +178,6 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: titleDefault,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImageUrl],
     },
     icons: {
@@ -237,18 +236,18 @@ export default async function RootLayout({
         },
         {
           label: "Phone Number",
-          value: siteSettings.contactPhone || "+91 91509 61086",
-          href: `tel:${(siteSettings.contactPhone || "+919150961086").replace(/[^\d+]/g, "")}`,
+          value: siteSettings.contactPhone || siteConfig.contact.phone,
+          href: `tel:${(siteSettings.contactPhone || siteConfig.contact.phoneRaw).replace(/[^\d+]/g, "")}`,
         },
         {
           label: "Location",
-          value: siteSettings.location || "Chennai, India",
+          value: siteSettings.location || siteConfig.contact.location,
           href: siteSettings.locationUrl || "",
         },
         {
           label: "WhatsApp",
-          value: siteSettings.whatsappNumber || "+91 91509 61086",
-          href: `https://wa.me/${(siteSettings.whatsappNumber || "+919150961086").replace(/\D/g, "")}`,
+          value: siteSettings.whatsappNumber || siteConfig.contact.phone,
+          href: `https://wa.me/${(siteSettings.whatsappNumber || siteConfig.whatsapp.phoneNumber).replace(/\D/g, "")}`,
         },
       ]
     : undefined;
@@ -264,7 +263,8 @@ export default async function RootLayout({
 
   const rawBrand = siteSettings?.brandName || siteConfig.name;
   const brandName = rawBrand.toLowerCase() === "art visual" ? "Art Visual" : rawBrand;
-  const gaId = siteSettings?.googleAnalyticsId || process.env.NEXT_PUBLIC_GA_ID;
+  const rawGaId = (siteSettings?.googleAnalyticsId || process.env.NEXT_PUBLIC_GA_ID || "").trim();
+  const gaId = /^(G|GT|AW|DC)-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : undefined;
 
   return (
     <html

@@ -40,7 +40,7 @@ export const WHAT_WE_DO_DEFAULTS: WhatWeDoData = {
       id: "commercial-ad-films",
       title: "Commercial & Ad Films",
       description:
-        "advertisements that capture attention and connect initial concepts to final delivery.",
+        "Advertisements that capture attention and take ideas from initial concepts to final delivery.",
       icon: "/images/about/icons/commercial-films.svg",
     },
     {
@@ -68,14 +68,14 @@ export const WHAT_WE_DO_DEFAULTS: WhatWeDoData = {
       id: "event-videography",
       title: "Event Videography",
       description:
-        "Capturing events and unforgettable moments professional film making.",
+        "Capturing events and unforgettable moments with professional filmmaking.",
       icon: "/images/about/icons/event-videography.svg",
     },
     {
       id: "photography",
       title: "Photography",
       description:
-        "Creative and photography that captures every detail with purpose.",
+        "Creative photography that captures every detail with purpose.",
       icon: "/images/about/icons/photography.svg",
     },
     {

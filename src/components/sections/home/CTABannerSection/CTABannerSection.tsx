@@ -64,7 +64,7 @@ export const CTABannerSection = memo(function CTABannerSection({
             </div>
 
             {mobileContent && (
-              <div className={styles.mobileOnlyContent}>
+              <div className={styles.mobileOnlyContent} aria-hidden="true">
                 <SectionHeader
                   id="cta-banner-heading-mobile"
                   align="left"

@@ -63,6 +63,7 @@ export const ServiceDetailHeroSection = memo(function ServiceDetailHeroSection({
                     ? videoSrc
                     : `${videoSrc}#t=0.001`
                 }
+                poster={posterSrc}
                 autoPlay
                 loop
                 muted

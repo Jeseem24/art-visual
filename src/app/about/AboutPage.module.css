@@ -100,7 +100,7 @@
 
   /* White space between red "What Our Clients Say" -> "Start a project" -> Footer */
   .aboutPage .ctaBanner {
-    padding-top: clamp(210px, 9.5vw, 180px);
-    padding-bottom: clamp(210px, 9.5vw, 180px);
+    padding-top: clamp(140px, 9.5vw, 180px);
+    padding-bottom: clamp(140px, 9.5vw, 180px);
   }
 }

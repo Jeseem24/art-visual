@@ -99,7 +99,6 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: fullTitle,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImageUrl],
     },
   };
@@ -199,7 +198,14 @@ export default async function WorkPage() {
       <WorkHeroSection data={heroData} />
 
       {/* Category Filter Bar & Portfolio Grid */}
-      <WorkShowcaseSection projects={projects} />
+      <WorkShowcaseSection
+        projects={projects}
+        categories={
+          pageData?.categories && pageData.categories.length > 0
+            ? (pageData.categories as readonly WorkCategory[])
+            : undefined
+        }
+      />
 
       {/* Call To Action Banner */}
       <CTABannerSection

@@ -36,7 +36,7 @@ export const SERVICES_ITEMS: ServiceItem[] = [
   {
     id: "corporate-video-production",
     title: "Corporate Video Production",
-    description: "Clear, well-lit films for product pages, sales decks",
+    description: "Crisp, authentic corporate films for leadership, recruitment, and sales teams.",
     videoSrc: "/videos/services/corporate-video.mp4",
     posterSrc: "/videos/services/corporate-video-poster.webp",
     href: "/services/corporate-video-production",
@@ -45,7 +45,7 @@ export const SERVICES_ITEMS: ServiceItem[] = [
   {
     id: "product-videography",
     title: "Product Videography",
-    description: "Clear, well-lit films for product pages",
+    description: "Clear, well-lit films built for product pages and launch campaigns.",
     videoSrc: "/videos/services/product-video.mp4",
     posterSrc: "/videos/services/product-video-poster.webp",
     href: "/services/product-videography",
@@ -63,7 +63,7 @@ export const SERVICES_ITEMS: ServiceItem[] = [
   {
     id: "promotional-advertising-videos",
     title: "Promotional & Advertising Videos",
-    description: "Launches, conferences and activations covered live.",
+    description: "High-energy campaign films and ads crafted to earn attention and convert.",
     videoSrc: "/videos/services/promotional-video.mp4",
     posterSrc: "/videos/services/promotional-video-poster.webp",
     href: "/services/promotional-advertising-videos",
@@ -72,7 +72,7 @@ export const SERVICES_ITEMS: ServiceItem[] = [
   {
     id: "commercial-video-production",
     title: "Commercial Video Production",
-    description: "Short, fast video made for the feed, shot in batches.",
+    description: "Full-scale commercial spots produced for TV, OTT, and flagship campaigns.",
     videoSrc: "/videos/services/commercial-video.mp4",
     posterSrc: "/videos/services/commercial-video-poster.webp",
     href: "/services/commercial-video-production",

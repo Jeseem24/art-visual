@@ -53,6 +53,7 @@ export const ShowcaseCard = memo(function ShowcaseCard({
           {videoSrc ? (
             <LazyVideo
               src={videoSrc}
+              poster={image}
               priority={priority}
               className={styles.video}
               aria-label={title}

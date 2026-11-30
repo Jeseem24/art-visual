@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useClient } from "sanity";
 import { Card, Flex, Box, Text, Badge, Stack, Spinner } from "@sanity/ui";
 import { Layers, CheckCircle2, AlertTriangle, ExternalLink, HardDrive } from "lucide-react";
+import { apiVersion } from "../../env";
 
-const CLIENT_CONFIG = { apiVersion: "2024-01-01" };
+const CLIENT_CONFIG = { apiVersion };
 
 const TYPE_NAME_MAP: Record<string, string> = {
   homePage: "Home Page",
@@ -14,6 +15,7 @@ const TYPE_NAME_MAP: Record<string, string> = {
   servicesPage: "Services Page",
   workPage: "Work Page",
   contactPage: "Contact Page",
+  legalPage: "Legal Page",
   siteSettings: "Site Settings & Footer",
   navbarSettings: "Navigation Header",
   ctaBanner: "CTA Banner",

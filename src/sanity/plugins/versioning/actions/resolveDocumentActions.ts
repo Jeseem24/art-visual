@@ -6,6 +6,7 @@ import { DiscardChangesAction } from "./DiscardChangesAction";
 import { SaveVersionAction } from "./SaveVersionAction";
 import { createSnapshot, extractCleanContent } from "../lib/document";
 import { SINGLETON_TYPES, BLOCKED_SINGLETON_ACTIONS } from "../../../structure";
+import { apiVersion } from "../../../env";
 
 /**
  * Wraps Sanity's Publish action to:
@@ -16,7 +17,7 @@ import { SINGLETON_TYPES, BLOCKED_SINGLETON_ACTIONS } from "../../../structure";
 export function wrapPublishAction(originalPublish: DocumentActionComponent): DocumentActionComponent {
   const WrappedPublish: DocumentActionComponent = (props) => {
     const originalResult = originalPublish(props);
-    const client = useClient({ apiVersion: "2024-01-01" });
+    const client = useClient({ apiVersion });
     const currentUser = useCurrentUser();
 
     if (!originalResult) return null;

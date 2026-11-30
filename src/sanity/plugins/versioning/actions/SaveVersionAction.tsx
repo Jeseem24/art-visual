@@ -3,10 +3,11 @@ import type { DocumentActionComponent } from "sanity";
 import { useClient, useCurrentUser } from "sanity";
 import { ClockIcon } from "@sanity/icons/Clock";
 import { createSnapshot, extractCleanContent } from "../lib/document";
+import { apiVersion } from "../../../env";
 
 export const SaveVersionAction: DocumentActionComponent = (props) => {
   const { id, type, draft, published } = props;
-  const client = useClient({ apiVersion: "2024-01-01" });
+  const client = useClient({ apiVersion });
   const currentUser = useCurrentUser();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [note, setNote] = useState("");

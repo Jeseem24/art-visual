@@ -3,7 +3,6 @@ import { structureTool } from "sanity/structure";
 import { media } from "sanity-plugin-media";
 import { AssetUsageDetails } from "./src/sanity/components/media/AssetUsageDetails";
 import { versioningPlugin } from "./src/sanity/plugins/versioning";
-import { resolveVersioningActions } from "./src/sanity/plugins/versioning/actions/resolveDocumentActions";
 import { schema } from "./src/sanity/schemaTypes";
 import { projectId, dataset } from "./src/sanity/env";
 import {
@@ -30,11 +29,6 @@ export default defineConfig({
       ),
   },
   document: {
-    // Art Visual Hybrid Action Toolbar:
-    // Outside direct: [Preview, History, Publish (Primary)]
-    // Menu [⋮]: [Save Version, Schedule Publish, Discard Changes (Destructive)]
-    // Enforces singleton blocking (delete, duplicate, unpublish) and context-aware states
-    actions: resolveVersioningActions,
     // Filter out singletons from new document creation options
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === "global") {

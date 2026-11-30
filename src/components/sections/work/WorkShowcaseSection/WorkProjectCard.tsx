@@ -40,6 +40,7 @@ export const WorkProjectCard = memo(function WorkProjectCard({
         {videoSrc ? (
           <LazyVideo
             src={videoSrc}
+            poster={imageSrc}
             priority={false}
             className={styles.video}
             aria-label={imageAlt}

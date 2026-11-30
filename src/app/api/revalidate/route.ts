@@ -15,10 +15,8 @@ interface InvalidationTarget {
   paths: { path: string; type?: "page" | "layout" }[];
 }
 
-/**
- * Route & Tag Invalidation Mapping
- * Directs incoming document types to their exact affected cache tags and routes.
- */
+const SAFE_SLUG_REGEX = /^[a-z0-9-]+$/i;
+
 const TYPE_TARGET_MAP: Record<string, InvalidationTarget> = {
   homePage: {
     tags: ["homePage"],
@@ -37,6 +35,7 @@ const TYPE_TARGET_MAP: Record<string, InvalidationTarget> = {
     paths: [
       { path: "/services", type: "page" },
       { path: "/", type: "page" },
+      { path: "/sitemap.xml", type: "page" },
     ],
   },
   workPage: {
@@ -71,6 +70,7 @@ const TYPE_TARGET_MAP: Record<string, InvalidationTarget> = {
     paths: [
       { path: "/privacy", type: "page" },
       { path: "/terms", type: "page" },
+      { path: "/sitemap.xml", type: "page" },
     ],
   },
   navbarSettings: {
@@ -83,23 +83,27 @@ const TYPE_TARGET_MAP: Record<string, InvalidationTarget> = {
   },
   siteSettings: {
     tags: ["siteSettings", "layout"],
-    paths: [{ path: "/", type: "layout" }],
+    paths: [
+      { path: "/", type: "layout" },
+      { path: "/privacy", type: "page" },
+      { path: "/terms", type: "page" },
+    ],
   },
 };
 
 /**
  * POST /api/revalidate
  * Handles webhook notifications from Sanity Content Lake.
- * Verifies cryptographic HMAC SHA-256 signature and purges affected tags/paths.
+ * Verifies cryptographic HMAC SHA-256 signature and purges affected tags/paths immediately.
  */
 export async function POST(req: NextRequest) {
   try {
     const secret = process.env.SANITY_REVALIDATE_SECRET;
 
     if (!secret) {
-      console.error("[Revalidate API] Missing SANITY_REVALIDATE_SECRET environment variable.");
+      console.error("[Revalidate API] Revalidation secret is not configured.");
       return NextResponse.json(
-        { message: "Server misconfiguration: SANITY_REVALIDATE_SECRET is missing." },
+        { message: "Revalidation service is not configured." },
         { status: 500 }
       );
     }
@@ -107,7 +111,7 @@ export async function POST(req: NextRequest) {
     const { isValidSignature, body } = await parseBody<SanityWebhookBody>(
       req,
       secret,
-      true // waitForContentLakeEventualConsistency
+      true
     );
 
     if (!isValidSignature) {
@@ -127,37 +131,38 @@ export async function POST(req: NextRequest) {
 
     const docType = body._type;
     const target = TYPE_TARGET_MAP[docType];
-    const slug = typeof body.slug === "string" ? body.slug : body.slug?.current;
+    const rawSlug = typeof body.slug === "string" ? body.slug : body.slug?.current;
+    const slug = rawSlug && SAFE_SLUG_REGEX.test(rawSlug) ? rawSlug : undefined;
 
     const purgedTags: string[] = [];
     const purgedPaths: string[] = [];
 
     if (target) {
-      // 1. Purge specific cache tags
       for (const tag of target.tags) {
-        revalidateTag(tag, "max");
+        revalidateTag(tag, { expire: 0 });
         purgedTags.push(tag);
       }
 
-      // 2. Purge corresponding user-facing routes
       for (const { path, type } of target.paths) {
         revalidatePath(path, type);
         purgedPaths.push(type ? `${path} (${type})` : path);
       }
 
-      // 3. Purge dynamic slug-specific paths and tags if present
       if (slug) {
-        revalidateTag(slug, "max");
+        revalidateTag(slug, { expire: 0 });
         purgedTags.push(slug);
 
         if (docType === "serviceItem") {
           const servicePath = `/services/${slug}`;
           revalidatePath(servicePath, "page");
           purgedPaths.push(`${servicePath} (page)`);
+        } else if (docType === "legalPage") {
+          const legalTag = `legalPage:${slug}`;
+          revalidateTag(legalTag, { expire: 0 });
+          purgedTags.push(legalTag);
         }
       }
     } else {
-      // Fallback: Unknown document type purges global layout to ensure consistency
       revalidatePath("/", "layout");
       purgedPaths.push("/ (layout fallback)");
     }
@@ -171,45 +176,10 @@ export async function POST(req: NextRequest) {
       now: Date.now(),
     });
   } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : "Unknown error";
     console.error("[Revalidate API] Error processing revalidation webhook:", err);
     return NextResponse.json(
-      { message: "Internal server error.", error: errorMessage },
+      { message: "Internal server error." },
       { status: 500 }
     );
   }
-}
-
-/**
- * GET /api/revalidate
- * Authenticated manual trigger for testing or admin manual cache invalidation.
- * Example: GET /api/revalidate?secret=...&tag=homePage
- */
-export async function GET(req: NextRequest) {
-  const secret = process.env.SANITY_REVALIDATE_SECRET;
-  const providedSecret = req.nextUrl.searchParams.get("secret");
-
-  if (!secret || providedSecret !== secret) {
-    return NextResponse.json(
-      { message: "Unauthorized: Invalid or missing secret." },
-      { status: 401 }
-    );
-  }
-
-  const tag = req.nextUrl.searchParams.get("tag");
-  const path = req.nextUrl.searchParams.get("path");
-
-  if (tag) {
-    revalidateTag(tag, "max");
-    return NextResponse.json({ revalidatedTag: tag, now: Date.now() });
-  }
-
-  if (path) {
-    revalidatePath(path);
-    return NextResponse.json({ revalidatedPath: path, now: Date.now() });
-  }
-
-  // Purge entire site layout if neither is specified
-  revalidatePath("/", "layout");
-  return NextResponse.json({ revalidatedAll: true, now: Date.now() });
 }

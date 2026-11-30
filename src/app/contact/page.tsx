@@ -87,7 +87,6 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: fullTitle,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImageUrl],
     },
   };
@@ -146,18 +145,43 @@ function extractMapQueryFromUrl(rawUrl: string): string | null {
   return null;
 }
 
+const ALLOWED_MAP_HOSTS = new Set([
+  "maps.app.goo.gl",
+  "goo.gl",
+  "maps.google.com",
+  "www.google.com",
+  "google.com",
+]);
+
+function isAllowedGoogleMapsUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === "https:" && ALLOWED_MAP_HOSTS.has(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 async function resolveMapEmbedUrl(
   locationUrl?: string,
   locationText?: string
 ): Promise<string> {
   const fallbackQuery = locationText?.trim() || "Chennai, India";
 
-  if (!locationUrl) {
+  if (!locationUrl || !isAllowedGoogleMapsUrl(locationUrl)) {
     return buildEmbedUrl(fallbackQuery, 14);
   }
 
-  if (/google\.com\/maps\/embed/i.test(locationUrl)) {
-    return locationUrl;
+  try {
+    const parsed = new URL(locationUrl);
+    if (
+      (parsed.hostname === "www.google.com" || parsed.hostname === "maps.google.com") &&
+      parsed.pathname.startsWith("/maps/embed")
+    ) {
+      return locationUrl;
+    }
+  } catch {
+    return buildEmbedUrl(fallbackQuery, 14);
   }
 
   const directQuery = extractMapQueryFromUrl(locationUrl);
@@ -172,9 +196,11 @@ async function resolveMapEmbedUrl(
       signal: AbortSignal.timeout(3000),
       next: { revalidate: 3600 },
     });
-    const resolvedQuery = extractMapQueryFromUrl(response.url);
-    if (resolvedQuery) {
-      return buildEmbedUrl(resolvedQuery, 15);
+    if (isAllowedGoogleMapsUrl(response.url)) {
+      const resolvedQuery = extractMapQueryFromUrl(response.url);
+      if (resolvedQuery) {
+        return buildEmbedUrl(resolvedQuery, 15);
+      }
     }
   } catch {
     // Fall back to display location text if short-link resolution fails

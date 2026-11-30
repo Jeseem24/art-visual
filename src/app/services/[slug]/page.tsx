@@ -114,8 +114,8 @@ async function resolveService(slug: string): Promise<ServiceDetailData | null> {
     titlePrefix,
     titleHighlight,
     fullTitle: title,
-    videoSrc: sanityItem?.videoSrc || "/videos/reel.mp4",
-    posterSrc: "",
+    videoSrc: sanityItem?.videoSrc || "/videos/services/brand-video.mp4",
+    posterSrc: "/videos/services/brand-video-poster.webp",
     seoTitle: sanityItem?.seoTitle,
     seoDescription: sanityItem?.seoDescription,
     seoKeywords: sanityItem?.seoKeywords,
@@ -281,7 +281,6 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImage],
     },
   };

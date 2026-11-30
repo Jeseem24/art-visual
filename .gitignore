@@ -50,4 +50,8 @@ Quantix_Media Website BRD - Video production.pdf
 # Internal tools, AST graph, and raw media scratch
 graphify-out/
 video/
+scratch/
+*.zip
+TEAM_LEAD_HANDOVER.md
+
 

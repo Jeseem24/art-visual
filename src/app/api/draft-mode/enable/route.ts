@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { draftMode } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -11,6 +12,7 @@ const TYPE_REDIRECT_MAP: Record<string, string> = {
   workPage: "/work",
   featuredWork: "/work",
   contactPage: "/contact",
+  legalPage: "/privacy",
   navbarSettings: "/",
   ctaBanner: "/",
   siteSettings: "/",
@@ -18,48 +20,80 @@ const TYPE_REDIRECT_MAP: Record<string, string> = {
   faqItem: "/",
 };
 
+function secretsMatch(provided: string, expected: string): boolean {
+  const providedBuf = Buffer.from(provided);
+  const expectedBuf = Buffer.from(expected);
+  if (providedBuf.length !== expectedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(providedBuf, expectedBuf);
+}
+
 /**
  * GET /api/draft-mode/enable
- * Enables Next.js Draft Mode to preview unpublished Sanity drafts in a new tab.
- * Example: /api/draft-mode/enable?secret=...&type=featuredWork
+ * Enables Next.js Draft Mode when triggered from Sanity Studio (/studio)
+ * or with a matching SANITY_REVALIDATE_SECRET query parameter.
  */
 export async function GET(req: NextRequest) {
   const secret = process.env.SANITY_REVALIDATE_SECRET;
   const { searchParams } = req.nextUrl;
-  const providedSecret = searchParams.get("secret");
+  const providedSecret = searchParams.get("secret") || "";
   const docType = searchParams.get("type") || "homePage";
   const explicitPath = searchParams.get("path");
 
-  // Determine Origin safely
-  const origin = req.nextUrl.origin.replace("0.0.0.0", "localhost");
   const referer = req.headers.get("referer") || "";
   const secFetchSite = req.headers.get("sec-fetch-site");
+  const reqHost = (
+    req.headers.get("x-forwarded-host") ||
+    req.headers.get("host") ||
+    req.nextUrl.host
+  )
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
 
-  // Allow authorization via matching secret OR Studio navigation origin
-  const isAuthorized =
-    (providedSecret && secret && providedSecret === secret) ||
-    referer.includes("/studio") ||
-    referer.startsWith(origin) ||
-    secFetchSite === "same-origin";
+  let isFromStudio = false;
+  if (referer) {
+    try {
+      const refUrl = new URL(referer);
+      isFromStudio =
+        refUrl.host.toLowerCase() === reqHost &&
+        refUrl.pathname.startsWith("/studio") &&
+        (secFetchSite === null || secFetchSite === "same-origin");
+    } catch {
+      isFromStudio = false;
+    }
+  }
 
-  if (!isAuthorized) {
+  const hasValidSecret = Boolean(
+    secret && providedSecret && secretsMatch(providedSecret, secret)
+  );
+
+  if (!hasValidSecret && !isFromStudio) {
     return NextResponse.json(
-      { message: "Unauthorized: Invalid or missing draft preview authorization." },
+      { message: "Unauthorized" },
       { status: 401 }
     );
   }
 
-  // Enable Draft Mode in Next.js (sets draft cookie)
   const draft = await draftMode();
   draft.enable();
 
-  // Determine Redirect Target safely to prevent open redirect vulnerabilities
   let destination = "/";
-  if (explicitPath && explicitPath.startsWith("/") && !explicitPath.startsWith("//") && !explicitPath.startsWith("/\\")) {
+  if (
+    explicitPath &&
+    explicitPath.startsWith("/") &&
+    !explicitPath.startsWith("//") &&
+    !explicitPath.startsWith("/\\")
+  ) {
     destination = explicitPath;
   } else if (docType && TYPE_REDIRECT_MAP[docType]) {
     destination = TYPE_REDIRECT_MAP[docType];
   }
 
-  return NextResponse.redirect(new URL(destination, origin));
+  const proto = (req.headers.get("x-forwarded-proto") || req.nextUrl.protocol.replace(":", ""))
+    .split(",")[0]
+    .trim();
+  const safeOrigin = `${proto}://${reqHost}`.replace("0.0.0.0", "localhost");
+  return NextResponse.redirect(new URL(destination, safeOrigin));
 }

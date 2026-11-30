@@ -32,7 +32,7 @@ export interface ContactInquiryData {
 
 export const CONTACT_INQUIRY_DEFAULTS: ContactInquiryData = {
   badgeText: "Get in Touch",
-  headline: "we’re always excited to collaborate.",
+  headline: "We’re always excited to collaborate.",
   contactItems: [
     {
       id: "email",

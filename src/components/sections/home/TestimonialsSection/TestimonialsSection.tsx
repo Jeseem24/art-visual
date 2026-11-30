@@ -60,7 +60,7 @@ export const TestimonialsSection = memo(function TestimonialsSection({
         </div>
 
         {/* Moving Testimonial Marquee (Mobile only <= 767px) */}
-        <div className={styles.mobileMarqueeWrapper}>
+        <div className={styles.mobileMarqueeWrapper} aria-hidden="true">
           <div className={styles.mobileMarqueeTrack}>
             {[...content.items, ...content.items].map((item, idx) => (
               <TestimonialCard

@@ -11,6 +11,8 @@ export interface ServiceCardProps {
   description: string;
   /** Video source path */
   videoSrc?: string;
+  /** Video poster image path */
+  posterSrc?: string;
   /** Image source path fallback */
   imageSrc?: string;
   /** Image alt text */
@@ -55,6 +57,7 @@ export const ServiceCard = memo(function ServiceCard({
   title,
   description,
   videoSrc,
+  posterSrc,
   imageSrc,
   imageAlt = title,
   href = "/services",
@@ -77,6 +80,7 @@ export const ServiceCard = memo(function ServiceCard({
           {videoSrc ? (
             <LazyVideo
               src={videoSrc}
+              poster={posterSrc || imageSrc}
               priority={false}
               className={styles.mediaVideo}
               aria-label={title}

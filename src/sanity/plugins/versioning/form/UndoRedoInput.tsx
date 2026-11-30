@@ -11,21 +11,7 @@ import { EyeOpenIcon } from "@sanity/icons/EyeOpen";
 import { ClockIcon } from "@sanity/icons/Clock";
 import { sessionHistory } from "../lib/sessionHistory";
 import { getPublishedId, extractCleanContent } from "../lib/document";
-
-const TYPE_PATH_MAP: Record<string, string> = {
-  homePage: "/",
-  aboutPage: "/about",
-  servicesPage: "/services",
-  serviceItem: "/services",
-  workPage: "/work",
-  featuredWork: "/work",
-  contactPage: "/contact",
-  navbarSettings: "/",
-  ctaBanner: "/",
-  siteSettings: "/",
-  testimonial: "/",
-  faqItem: "/",
-};
+import { openStudioPreview } from "../lib/preview";
 
 function RootUndoRedoToolbar(props: InputProps) {
   const currentDoc = useFormValue([]) as Record<string, unknown> | undefined;
@@ -158,20 +144,7 @@ function RootUndoRedoToolbar(props: InputProps) {
 
   const handlePreview = () => {
     const slug = (currentDoc?.slug as { current?: string } | undefined)?.current;
-    let path = TYPE_PATH_MAP[docType || ""] || "/";
-    if (docType === "serviceItem" && slug) {
-      path = `/services/${slug}`;
-    } else if (docType === "featuredWork" && slug) {
-      path = `/work`;
-    }
-
-    const previewUrl = `/api/draft-mode/enable?path=${encodeURIComponent(path)}&type=${encodeURIComponent(
-      docType || ""
-    )}`;
-
-    if (typeof window !== "undefined") {
-      window.open(previewUrl, "_blank");
-    }
+    openStudioPreview(docType || "", slug);
   };
 
   const handleHistoryToggle = () => {
@@ -264,8 +237,8 @@ function RootUndoRedoToolbar(props: InputProps) {
  * Performance Optimization: Bypasses hook mounting on all leaf/nested fields.
  */
 export function UndoRedoInput(props: InputProps) {
-  // Only mount the toolbar component at the root level (path.length === 0)
-  if (props.path.length > 0) {
+  // Only mount the toolbar component at the root level (path.length === 0), excluding version snapshots
+  if (props.path.length > 0 || props.schemaType?.name === "versionSnapshot") {
     return props.renderDefault(props);
   }
 

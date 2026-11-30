@@ -1,16 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { getBaseUrl } from "@/config/site";
 
 /**
  * Next.js App Router robots.txt generation
- * Controls search engine crawler behavior:
- * - Configures dedicated userAgent directives for major search engines (Googlebot, Bingbot, Applebot, *).
- * - Disallows private studio, internal API routes, and draft-mode preview endpoints.
- * - Points crawlers to the canonical absolute sitemap URL with resilient siteConfig fallback.
- * - Declares the canonical host domain.
+ * Allows crawling of all public marketing pages while disallowing Studio and internal API routes.
  */
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url).replace(/\/+$/, "");
+  const baseUrl = getBaseUrl();
 
   return {
     rules: {

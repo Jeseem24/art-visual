@@ -3,8 +3,9 @@ import type { DocumentActionComponent, DocumentActionDescription } from "sanity"
 import { useDocumentOperation, useClient, useCurrentUser } from "sanity";
 import { ResetIcon } from "@sanity/icons/Reset";
 import { createSnapshot, extractCleanContent } from "../lib/document";
+import { apiVersion } from "../../../env";
 
-const CLIENT_CONFIG = { apiVersion: "2024-01-01" };
+const CLIENT_CONFIG = { apiVersion };
 
 /**
  * Custom Discard Changes Action for the Art Visual Hybrid Action Toolbar.

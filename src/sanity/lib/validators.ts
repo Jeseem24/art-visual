@@ -1,5 +1,6 @@
 import { type CustomValidator, type FieldDefinition, defineField } from "sanity";
 import { VideoPreviewInput } from "../components/media/VideoPreviewInput";
+import { apiVersion } from "../env";
 
 export const MAX_VIDEO_SIZE_MB = 20;
 export const ALLOWED_VIDEO_MIME_TYPES = ["video/mp4", "video/webm"];
@@ -31,7 +32,7 @@ export function validateVideoFile(options?: VideoValidationOptions): CustomValid
     }
 
     try {
-      const client = context.getClient({ apiVersion: "2024-01-01" });
+      const client = context.getClient({ apiVersion });
       const asset = await client.fetch<{
         size?: number;
         mimeType?: string;

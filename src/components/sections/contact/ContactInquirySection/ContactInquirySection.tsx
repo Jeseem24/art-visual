@@ -249,7 +249,7 @@ export const ContactInquirySection = memo(function ContactInquirySection({
                       name="phone"
                       type="tel"
                       autoComplete="tel"
-                      placeholder="+91 xxxxxxxxxxxx"
+                      placeholder="+91 98765 43210"
                       value={formValues.phone}
                       onChange={(e) => handleFieldChange("phone", e.target.value)}
                       className={`${styles.input} ${errors.phone ? styles.fieldInvalid : ""}`.trim()}
@@ -275,7 +275,7 @@ export const ContactInquirySection = memo(function ContactInquirySection({
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="your@explain.com"
+                    placeholder="you@company.com"
                     value={formValues.email}
                     onChange={(e) => handleFieldChange("email", e.target.value)}
                     className={`${styles.input} ${errors.email ? styles.fieldInvalid : ""}`.trim()}

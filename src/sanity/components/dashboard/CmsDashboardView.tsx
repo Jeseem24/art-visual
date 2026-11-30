@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { apiVersion } from "../../env";
 import {
   Card,
   Stack,
@@ -63,6 +64,7 @@ const TYPE_NAME_MAP: Record<string, string> = {
   workPage: "Work Portfolio Landing",
   featuredWork: "Portfolio Project",
   contactPage: "Contact Page",
+  legalPage: "Legal Page",
   siteSettings: "Global Site Settings",
   navbarSettings: "Navigation Settings",
   ctaBanner: "CTA Banner",
@@ -81,7 +83,7 @@ const DASHBOARD_CONSOLIDATED_QUERY = `
   "snapshotCount": count(*[_type == "versionSnapshot"]),
   "recentDocs": *[_type in [
     "featuredWork", "serviceItem", "homePage", "aboutPage",
-    "servicesPage", "workPage", "contactPage", "siteSettings", "ctaBanner",
+    "servicesPage", "workPage", "contactPage", "legalPage", "siteSettings", "ctaBanner",
     "navbarSettings", "testimonial", "faqItem"
   ]] | order(_updatedAt desc)[0...16] {
     _id,
@@ -119,7 +121,7 @@ interface ConsolidatedDashboardQueryResult {
 
 export function CmsDashboardView() {
   const router = useRouter();
-  const client = useClient({ apiVersion: "2026-03-01" });
+  const client = useClient({ apiVersion });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);

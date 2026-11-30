@@ -11,16 +11,15 @@ export interface SanityFetchOptions<T> {
 }
 
 const isDev = process.env.NODE_ENV === "development";
-// In development, bypass cache (0). In production, revalidate every 10 seconds for instant live updates.
 const DEFAULT_REVALIDATE: number | false = isDev ? 0 : 10;
 
 /**
  * Resilient Sanity Fetch Helper
  *
  * Guarantees zero-downtime & live previews:
- * 1. Automatically detects Next.js Draft Mode and fetches unpublished drafts (previewDrafts).
+ * 1. Automatically detects Next.js Draft Mode and fetches unpublished drafts using least-privilege read token.
  * 2. Fetches live production content from Sanity Content Lake with on-demand tag cache.
- * 3. If Sanity is unreachable or offline, gracefully returns the provided local fallback.
+ * 3. If Sanity is unconfigured, unreachable, or empty, gracefully returns the provided local fallback.
  */
 export async function sanityFetch<T>({
   query,
@@ -29,8 +28,7 @@ export async function sanityFetch<T>({
   tags = [],
   fallback,
 }: SanityFetchOptions<T>): Promise<T> {
-  // If no projectId is configured, immediately return fallback
-  if (!projectId) {
+  if (!projectId || !client) {
     return fallback;
   }
 
@@ -40,14 +38,13 @@ export async function sanityFetch<T>({
       const draft = await draftMode();
       isDraftMode = draft.isEnabled;
     } catch {
-      // In contexts outside request lifecycle (e.g. build time), draftMode throws safely
       isDraftMode = false;
     }
 
     const token =
-      process.env.SANITY_API_WRITE_TOKEN ||
       process.env.SANITY_API_READ_TOKEN ||
-      process.env.SANITY_API_TOKEN;
+      process.env.SANITY_API_TOKEN ||
+      process.env.SANITY_API_WRITE_TOKEN;
 
     const activeClient =
       isDraftMode && token
@@ -71,13 +68,16 @@ export async function sanityFetch<T>({
 
     const data = await activeClient.fetch<T>(query, params, fetchOptions);
 
-    // If query returned null or empty array, fall back to default design content
     if (!data || (Array.isArray(data) && data.length === 0)) {
       if (isDraftMode) {
-        // If draft query yielded null, fall back to published Content Lake data before local constants
         try {
-          const publishedData = await client.fetch<T>(query, params, { cache: "no-store" });
-          if (publishedData && (!Array.isArray(publishedData) || publishedData.length > 0)) {
+          const publishedData = await client.fetch<T>(query, params, {
+            cache: "no-store",
+          });
+          if (
+            publishedData &&
+            (!Array.isArray(publishedData) || publishedData.length > 0)
+          ) {
             return publishedData;
           }
         } catch {

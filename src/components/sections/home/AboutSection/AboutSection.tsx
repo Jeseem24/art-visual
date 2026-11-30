@@ -89,6 +89,7 @@ export const AboutSection = memo(function AboutSection({
             {content.media.videoSrc ? (
               <LazyVideo
                 src={content.media.videoSrc}
+                poster={content.media.posterSrc}
                 priority={false}
                 className={styles.mediaVideo}
                 aria-label={content.media.alt}

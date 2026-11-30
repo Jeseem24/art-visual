@@ -5,8 +5,9 @@ import { Card, Flex, Stack, Text, Badge, Button, Spinner, Box } from "@sanity/ui
 import { RestoreIcon } from "@sanity/icons/Restore";
 import { fetchSnapshots, restoreSnapshot, getPublishedId } from "../lib/document";
 import type { VersionSnapshotItem } from "../types";
+import { apiVersion } from "../../../env";
 
-const CLIENT_CONFIG = { apiVersion: "2024-01-01" };
+const CLIENT_CONFIG = { apiVersion };
 
 export function VersionHistoryInspector(props: DocumentInspectorProps) {
   const { documentId, documentType } = props;

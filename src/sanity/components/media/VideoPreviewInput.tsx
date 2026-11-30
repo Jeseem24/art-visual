@@ -4,8 +4,9 @@ import React, { useEffect, useState, useRef } from "react";
 import { type FileInputProps, useClient } from "sanity";
 import { Card, Flex, Box, Text, Badge, Stack, Spinner, Button } from "@sanity/ui";
 import { Film, AlertTriangle, HardDrive, Play, Pause } from "lucide-react";
+import { apiVersion } from "../../env";
 
-const CLIENT_CONFIG = { apiVersion: "2024-01-01" };
+const CLIENT_CONFIG = { apiVersion };
 const MAX_VIDEO_BYTES = 20 * 1024 * 1024; // 20MB
 
 interface VideoAssetData {

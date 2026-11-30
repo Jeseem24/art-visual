@@ -211,7 +211,6 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description: socialDescription,
-      creator: "@artvisual",
       images: [ogImageUrl],
     },
   };
