@@ -1,0 +1,199 @@
+.legalPage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--color-bg-page);
+}
+
+.heroSection {
+  padding-top: clamp(4.5rem, 6vw, 6rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.metaLabel {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-charcoal);
+}
+
+.contentSection {
+  padding-top: clamp(2.5rem, 4vw, 4rem);
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+
+.article {
+  font-family: var(--font-family-body);
+  color: var(--color-text-primary);
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: var(--line-height-relaxed);
+}
+
+.heading2 {
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-dark-charcoal);
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  line-height: 1.15;
+}
+
+.heading3 {
+  font-family: var(--font-family-body);
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-charcoal);
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.heading4 {
+  font-family: var(--font-family-body);
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-charcoal);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.paragraph {
+  color: var(--color-text-muted);
+  margin-bottom: 1.125rem;
+}
+
+.callout {
+  margin: 0 0 2rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-brand-red);
+  background-color: var(--color-bg-subtle);
+  border-radius: 0 8px 8px 0;
+  color: var(--color-dark-charcoal);
+  font-size: var(--font-size-base);
+}
+
+.bulletList,
+.numberList {
+  margin: 0.75rem 0 1.25rem 0;
+  padding-left: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.bulletList {
+  list-style-type: disc;
+}
+
+.numberList {
+  list-style-type: decimal;
+}
+
+.listItem {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dark-charcoal);
+}
+
+.em {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link {
+  color: var(--color-brand-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.link:hover {
+  color: var(--color-brand-red-hover);
+}
+
+.footerCard {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  background-color: var(--color-bg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.footerCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footerCardTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-dark-charcoal);
+  margin: 0;
+}
+
+.footerCardText {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: var(--line-height-normal);
+}
+
+.crossLink {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-red);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.crossLink:hover {
+  color: var(--color-brand-red-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .heroSection {
+    padding-top: 3rem;
+  }
+
+  .footerCard {
+    padding: 1.25rem;
+  }
+}

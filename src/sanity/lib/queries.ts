@@ -312,3 +312,18 @@ export const SITE_SETTINGS_QUERY = groq`
     }
   }
 `;
+
+/**
+ * Fetch a Legal Page (Privacy Policy or Terms & Conditions) by slug
+ */
+export const LEGAL_PAGE_QUERY = groq`
+  *[_type == "legalPage" && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    badgeText,
+    subtitle,
+    lastUpdated,
+    body
+  }
+`;

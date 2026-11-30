@@ -302,7 +302,7 @@ export function buildServiceSchema(
         name: "Worldwide",
       },
     ],
-    termsOfService: `${siteUrl}/contact`,
+    termsOfService: `${siteUrl}/terms`,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: `${service.title} Deliverables`,

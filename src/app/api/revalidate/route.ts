@@ -66,6 +66,13 @@ const TYPE_TARGET_MAP: Record<string, InvalidationTarget> = {
     tags: ["contactPage"],
     paths: [{ path: "/contact", type: "page" }],
   },
+  legalPage: {
+    tags: ["legalPage"],
+    paths: [
+      { path: "/privacy", type: "page" },
+      { path: "/terms", type: "page" },
+    ],
+  },
   navbarSettings: {
     tags: ["navbarSettings", "layout"],
     paths: [{ path: "/", type: "layout" }],

@@ -11,6 +11,7 @@ import { faqItem } from "./faqItem";
 import { ctaBanner } from "./ctaBanner";
 import { navbarSettings } from "./navbarSettings";
 import { siteSettings } from "./siteSettings";
+import { legalPage } from "./legalPage";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -19,6 +20,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     servicesPage,
     workPage,
     contactPage,
+    legalPage,
     serviceItem,
     featuredWork,
     testimonial,

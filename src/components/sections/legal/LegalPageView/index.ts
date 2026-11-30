@@ -1,0 +1,1 @@
+export { LegalPageView } from "./LegalPageView";

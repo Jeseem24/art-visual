@@ -9,6 +9,7 @@ const TYPE_PATH_MAP: Record<string, string> = {
   workPage: "/work",
   featuredWork: "/work",
   contactPage: "/contact",
+  legalPage: "/privacy",
   navbarSettings: "/",
   ctaBanner: "/",
   siteSettings: "/",
@@ -33,6 +34,8 @@ export const PreviewAction: DocumentActionComponent = (props): DocumentActionDes
         path = `/services/${slug}`;
       } else if (type === "featuredWork" && slug) {
         path = `/work`;
+      } else if (type === "legalPage" && slug) {
+        path = `/${slug}`;
       }
 
       const previewUrl = `/api/draft-mode/enable?path=${encodeURIComponent(path)}&type=${encodeURIComponent(type)}`;

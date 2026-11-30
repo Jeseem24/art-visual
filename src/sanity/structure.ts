@@ -19,6 +19,7 @@ import {
   Menu,
   Megaphone,
   Settings,
+  FileText,
 } from "lucide-react";
 
 /**
@@ -230,4 +231,11 @@ export const structure: StructureResolver = (S, context) =>
             .documentId("siteSettings")
             .views(getDocumentViews(S))
         ),
+
+      S.divider(),
+
+      // --- LEGAL PAGES ---
+      S.documentTypeListItem("legalPage")
+        .title("Legal Pages")
+        .icon(FileText),
     ]);
